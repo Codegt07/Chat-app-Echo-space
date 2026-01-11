@@ -5,7 +5,7 @@ import { setUserData } from "../redux/userSlice";
 import { serverUrl } from "../main";
 
 
-const getCurrentUser = () => {
+const usegetCurrentUser = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -25,4 +25,4 @@ const getCurrentUser = () => {
   }, [dispatch]);
 };
 
-export default getCurrentUser;
+export default usegetCurrentUser;
