@@ -4,7 +4,7 @@ import axios from "axios";
 import { setOtherUsers, setUserData } from "../redux/userSlice";
 import { serverUrl } from "../main";
 
-const getOtherUsers = () => {
+const usegetOtherUsers = () => {
   const dispatch = useDispatch()
   let {userData}=useSelector(state=>state.user)
 
@@ -24,6 +24,6 @@ const getOtherUsers = () => {
   }, [userData]); 
 };
 
-export default getOtherUsers
+export default usegetOtherUsers
 
 
