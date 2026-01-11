@@ -5,45 +5,41 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import Home from "./pages/Home";
-import getCurrentUser from "./customHooks/getCurrentUser";
-import getOtherUsers from "./customHooks/getOtherusers.";
-import {io} from "socket.io-client"
+import useGetCurrentUser from "./customHooks/useGetCurrentUser";
+import useGetOtherUsers from "./customHooks/useGetOtherUsers";
+import { io } from "socket.io-client";
 import { serverUrl } from "./main";
 import { setOnlineUsers, setSocket } from "./redux/userSlice";
 
 function App() {
-  getCurrentUser();
-  getOtherUsers();
+  useGetCurrentUser();
+  useGetOtherUsers();
 
-  const { userData, socket,onlineUsers } = useSelector(state => state.user);
-  let dispatch=useDispatch()
+  const { userData, socket } = useSelector((state) => state.user);
+  const dispatch = useDispatch();
 
-  useEffect(()=>{
-    if(userData){
-    const socketio=io(`${serverUrl}`,{
-      query:{
-        userId:userData?._id
-      }
-    })
+  useEffect(() => {
+    if (userData) {
+      const socketio = io(serverUrl, {
+        query: {
+          userId: userData?._id,
+        },
+      });
 
-    dispatch(setSocket(socketio))
+      dispatch(setSocket(socketio));
 
-    socketio.on("getOnlineUsers",(users)=>{
-      dispatch(setOnlineUsers(users))
-    })
+      socketio.on("getOnlineUsers", (users) => {
+        dispatch(setOnlineUsers(users));
+      });
 
-    return ()=>socketio.close()
-
-    }else{
-      if(socket){
-        socket.close()
-        dispatch(setSocket(null))
+      return () => socketio.close();
+    } else {
+      if (socket) {
+        socket.close();
+        dispatch(setSocket(null));
       }
     }
-
-
-  },[userData])
-
+  }, [userData, dispatch, socket]);
 
   return (
     <Routes>
@@ -55,7 +51,6 @@ function App() {
         path="/signup"
         element={!userData ? <Signup /> : <Navigate to="/" replace />}
       />
-
       <Route
         path="/"
         element={userData ? <Home /> : <Navigate to="/login" replace />}
@@ -69,3 +64,4 @@ function App() {
 }
 
 export default App;
+
