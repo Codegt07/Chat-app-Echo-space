@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";  
-import { setOtherUsers, setUserData } from "../redux/userSlice";
+import { setOtherUsers } from "../redux/userSlice";
 import { serverUrl } from "../main";
 
-const usegetOtherUsers = () => {
-  const dispatch = useDispatch()
-  let {userData}=useSelector(state=>state.user)
+const useGetOtherUsers = () => {
+  const dispatch = useDispatch();
+  const { userData } = useSelector((state) => state.user);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -16,14 +16,15 @@ const usegetOtherUsers = () => {
         });
         dispatch(setOtherUsers(result.data)); 
       } catch (error) {
-        console.log("Error fetching user:", error);
+        console.log("Error fetching users:", error);
       }
     };
 
     fetchUser();
-  }, [userData]); 
+  }, [userData, dispatch]); 
 };
 
-export default usegetOtherUsers
+export default useGetOtherUsers;
+
 
 
