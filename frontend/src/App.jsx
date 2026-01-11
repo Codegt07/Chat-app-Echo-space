@@ -5,15 +5,16 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import Home from "./pages/Home";
-import usegetCurrentUser from "./customHooks/getCurrentUser";
-import usegetOtherUsers from "./customHooks/getOtherUsers";
+import useGetCurrentUser from "./customHooks/getCurrentUser";
+import useGetOtherUsers from "./customHooks/getOtherUsers";
 import { io } from "socket.io-client";
 import { serverUrl } from "./main";
 import { setOnlineUsers, setSocket } from "./redux/userSlice";
 
 function App() {
-  usegetCurrentUser();
-  usegetOtherUsers();
+  // Correctly named hooks
+  useGetCurrentUser();
+  useGetOtherUsers();
 
   const { userData, socket } = useSelector((state) => state.user);
   const dispatch = useDispatch();
@@ -22,7 +23,7 @@ function App() {
     if (userData) {
       const socketio = io(serverUrl, {
         query: {
-          userId: userData?._id,
+          userId: userData._id,
         },
       });
 
@@ -64,4 +65,3 @@ function App() {
 }
 
 export default App;
-
