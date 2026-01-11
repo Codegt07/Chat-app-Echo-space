@@ -4,8 +4,7 @@ import axios from "axios";
 import { setUserData } from "../redux/userSlice";
 import { serverUrl } from "../main";
 
-
-const usegetCurrentUser = () => {
+const useGetCurrentUser = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -18,10 +17,15 @@ const usegetCurrentUser = () => {
         dispatch(setUserData(res.data));
       } catch (err) {
         dispatch(setUserData(null));
-      } 
+      }
     };
 
     fetchUser();
+  }, [dispatch]);
+};
+
+export default useGetCurrentUser;
+
   }, [dispatch]);
 };
 
