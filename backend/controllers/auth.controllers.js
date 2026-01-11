@@ -44,7 +44,7 @@ export const signup = async (req, res) => {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
       sameSite: "None",
-      secure: True,
+      secure: true,
     });
 
     const { password: pwd, ...userData } = user._doc;
@@ -84,7 +84,7 @@ export const login = async (req, res) => {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
        sameSite: "None",
-      secure: True,
+      secure: true,
     });
 
     const { password: pwd, ...userData } = user._doc;
