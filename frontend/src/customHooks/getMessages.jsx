@@ -30,6 +30,5 @@ const useGetMessages = () => {
 export default useGetMessages;
 
 
-export default usegetMessages
 
 
