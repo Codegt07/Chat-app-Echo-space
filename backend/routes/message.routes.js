@@ -1,0 +1,18 @@
+import express from "express"
+import isAuth from "../middlewares/isAuth.js"
+import { upload } from "../middlewares/multer.js"
+import { getMessages, Sendmessage,deleteConversationForMe } from "../controllers/message.controllers.js"
+
+const messageRouter=express.Router()
+
+messageRouter.post("/send/:receiver",isAuth,upload.single("image"),Sendmessage)
+messageRouter.get("/get/:receiver",isAuth,getMessages)
+messageRouter.delete(
+  "/conversation/:chatUserId", 
+  isAuth, 
+  deleteConversationForMe
+);
+
+
+
+export default messageRouter
