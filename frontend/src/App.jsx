@@ -5,7 +5,8 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import Home from "./pages/Home";
-import getCurrentUser from "./customHooks/getCurrentUser";
+import getCurrentUser from "./customHooks/getCurrentUser.jsx";
+import getOtherUsers from "./customHooks/getOtherUsers.jsx.";
 import {io} from "socket.io-client"
 import { serverUrl } from "./main";
 import { setOnlineUsers, setSocket } from "./redux/userSlice";
