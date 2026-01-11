@@ -4,7 +4,7 @@ import axios from "axios";
 import { serverUrl } from "../main";
 import { setMessages } from "../redux/messageSlice";
 
-const getMessages= () => {
+const usegetMessages= () => {
   const dispatch = useDispatch()
   let {userData,selectedUser}=useSelector(state=>state.user)
 
@@ -24,6 +24,6 @@ const getMessages= () => {
   }, [selectedUser,userData]); 
 };
 
-export default getMessages
+export default usegetMessages
 
 
