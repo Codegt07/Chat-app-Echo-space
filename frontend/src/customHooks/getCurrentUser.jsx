@@ -10,10 +10,9 @@ const useGetCurrentUser = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get(
-          `${serverUrl}/api/user/current`,
-          { withCredentials: true }
-        );
+        const res = await axios.get(`${serverUrl}/api/user/current`, {
+          withCredentials: true,
+        });
         dispatch(setUserData(res.data));
       } catch (err) {
         dispatch(setUserData(null));
@@ -21,12 +20,9 @@ const useGetCurrentUser = () => {
     };
 
     fetchUser();
-  }, [dispatch]);
-};
+  }, [dispatch]); // <- this closes the useEffect
+
+}; // <- this closes the hook function
 
 export default useGetCurrentUser;
 
-  }, [dispatch]);
-};
-
-export default usegetCurrentUser;
