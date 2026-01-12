@@ -12,15 +12,6 @@ dotenv.config();
 
 const PORT = process.env.PORT || 5000;
 
-app.use((req, res, next) => {
-  console.log("----NEW REQUEST----");
-  console.log("METHOD:", req.method);
-  console.log("URL:", req.url);
-  console.log("HEADERS:", req.headers);
-  console.log("COOKIES:", req.cookies);
-  console.log("BODY:", req.body);
-  next();
-});
 
 
 app.use(
