@@ -13,7 +13,7 @@ dotenv.config();
 const PORT = process.env.PORT || 5000;
 
 
-
+app.set("trust proxy", 1);
 app.use(
   cors({
     origin: "https://chat-app-echo-space-1.onrender.com",
