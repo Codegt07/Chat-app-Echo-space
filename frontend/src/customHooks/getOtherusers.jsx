@@ -9,6 +9,7 @@ const useGetOtherUsers = () => {
   const { userData } = useSelector((state) => state.user);
 
   useEffect(() => {
+    if (!userData) return;
     const fetchUser = async () => {
       try {
         const result = await axios.get(`${serverUrl}/api/user/others`, {
