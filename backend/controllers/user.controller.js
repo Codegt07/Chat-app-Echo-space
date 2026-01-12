@@ -19,6 +19,8 @@ export const getOtherUsers = async (req,res) =>{
       let users=await User.find({
         _id:{$ne:req.userId}
       }).select("-password")
+   if(!req.userId) return res.status(200).json([]); 
+
       return res.status(200).json(users)
   } catch(error){
       return res.status(500).json({message:`get other user error ${error}`})
