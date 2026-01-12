@@ -3,8 +3,8 @@ const isAuth = async(req,res,next)=>{
   try{
     let token=req.cookies.token
     if(!token){
-      req.userId = null; // set null instead of returning 400
-      return next();    }
+      return res.status(400).json({message:"token is not found"})
+    }
     let verifyToken= await jwt.verify(token,process.env.JWT_SECRET)
     console.log(verifyToken)
     req.userId=verifyToken.userId
@@ -12,9 +12,8 @@ const isAuth = async(req,res,next)=>{
   }
 
   catch(error){
- console.error("isAuth error:", error);
-    req.userId = null; 
-    next(); 
+    return res.status(500).json ({message:`isauth error ${error}`})
+  }
 }
 
 export default isAuth
