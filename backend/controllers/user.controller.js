@@ -6,7 +6,7 @@ export const getCurrentUser=async (req,res)=>{
     let userId=req.userId
     let user=await User.findById(userId).select("-passwod")
     if(!user){
-      return res.status(400).json({message:"User not found"})
+      return res.status(200).json(null)
     }
     return res.status(200).json(user)
   } catch (error) {
