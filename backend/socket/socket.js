@@ -6,7 +6,8 @@ let app = express()
 const server=http.createServer(app)
 const io=new Server(server,{
   cors :{
-    origin:"https://chat-app-echo-space1.onrender.com"
+    origin:"frontendurl
+      "
   }
 })
 const userSocketMap = {}
