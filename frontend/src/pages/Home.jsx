@@ -1,7 +1,7 @@
 import React from 'react'
 import Sidebar from '../componenets/Sidebar'
 import MessageArea from '../componenets/MessageArea'
-import getMessages from '../customHooks/getMessages'
+import UsegetMessages from '../customHooks/getMessages'
 
 
 function Home() {
