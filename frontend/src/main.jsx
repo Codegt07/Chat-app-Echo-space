@@ -4,7 +4,7 @@ import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 import {Provider} from "react-redux"
 import { store } from "./redux/store.js";
-export const serverUrl="https://realtimechhatapp.onrender.com"
+export const serverUrl="backend-url"
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
