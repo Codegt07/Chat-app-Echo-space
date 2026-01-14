@@ -52,7 +52,7 @@ function Login() {
         </div>
         {err &&<p>{err}</p>}
         <button className="px-[20px] py-[10px] bg-[#6366f1] rounded-2xl shadow-gray-200 shadow-lg text-[20px] w-[200px] mt-[20px] font-semibold text-white hover:shadow-inner" disabled={loading}>{loading?"Loading...":"Login"}</button>
-        <p className="cursor-pointer text-[17px]" onClick={()=>navigate("/signup")}> Create an account ? <span className="text-[#6366f1] text-[semibold]">   sign up </span> </p>
+        <p className="cursor-pointer text-[17px]" onClick={()=>navigate("/signup")}> Create an account ? <span className="text-[#6366f1] text-[semibold]">   nosign up </span> </p>
       </form>
     </div>
     
