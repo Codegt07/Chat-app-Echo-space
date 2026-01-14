@@ -5,7 +5,7 @@ import UseGetMessages from '../customHooks/UseGetMessages'
 
 
 function Home() {
-  getMessages()
+  UseGetMessages()
   return (
     <div className='w-full flex h-[100vh] overflow-hidden'>
       <Sidebar/>
