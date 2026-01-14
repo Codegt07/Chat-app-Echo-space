@@ -9,12 +9,12 @@ app.set("trust proxy", 1);
 
 // EXPRESS CORS (FOR REST APIS)
 app.use(cors({
-  origin: "https://chat-app.onrender.com",
+  origin: "https://chat-app-echo-space-1.onrender.com",
   credentials: true,
 }));
 
 app.options("*", cors({
-  origin: "https://chat-app.onrender.com",
+  origin: "https://chat-app-echo-space-1.onrender.com",
   credentials: true,
 }));
 
